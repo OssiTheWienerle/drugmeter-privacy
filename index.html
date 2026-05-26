@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DrugMeter — Datenschutzerklärung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0c0c0e;
+      --surface: #131316;
+      --border: #1f1f24;
+      --accent: #6ee7b7;
+      --accent2: #818cf8;
+      --muted: #52525b;
+      --text: #e4e4e7;
+      --text-dim: #71717a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 72px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+      opacity: 0.8;
+    }
+
+    h1 {
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      color: var(--text-dim);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    /* Data cards */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .data-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .data-card:hover {
+      border-color: var(--accent2);
+    }
+
+    .data-card-icon {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .data-card-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .data-card-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* List */
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      font-size: 15px;
+      color: var(--text-dim);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: '—';
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Highlight box */
+    .highlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-top: 20px;
+    }
+
+    .highlight p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Lang toggle */
+    .lang-bar {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      gap: 2px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px;
+    }
+
+    .lang-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 4px;
+      transition: all 0.15s;
+    }
+
+    .lang-btn.active {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-mono {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* Fade in */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .wrap > * {
+      animation: fadeUp 0.5s ease both;
+    }
+
+    header { animation-delay: 0.05s; }
+    section:nth-of-type(1) { animation-delay: 0.1s; }
+    section:nth-of-type(2) { animation-delay: 0.15s; }
+    section:nth-of-type(3) { animation-delay: 0.2s; }
+    section:nth-of-type(4) { animation-delay: 0.25s; }
+    section:nth-of-type(5) { animation-delay: 0.3s; }
+    footer { animation-delay: 0.35s; }
+  </style>
+</head>
+<body>
+
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+
+  <div class="wrap">
+
+    <header>
+      <div class="badge" data-de="Datenschutzerklärung" data-en="Privacy Policy">Datenschutzerklärung</div>
+      <h1>Drug<span>Meter</span></h1>
+      <p class="subtitle" data-de="Zuletzt aktualisiert: Mai 2026" data-en="Last updated: May 2026">Zuletzt aktualisiert: Mai 2026</p>
+    </header>
+
+    <section>
+      <div class="section-label" data-de="01 — Überblick" data-en="01 — Overview">01 — Überblick</div>
+      <h2 data-de="Was ist DrugMeter?" data-en="What is DrugMeter?">Was ist DrugMeter?</h2>
+      <p data-de="DrugMeter ist eine Harm-Reduction-App für den persönlichen Gebrauch. Sie hilft dir dabei, Substanzkonsum, Körperdaten und Erfahrungen sicher zu dokumentieren — mit dem Ziel, informierte und sichere Entscheidungen zu treffen."
+         data-en="DrugMeter is a personal harm reduction app. It helps you document substance use, biometric data, and experiences safely — with the goal of making informed and safer decisions.">
+        DrugMeter ist eine Harm-Reduction-App für den persönlichen Gebrauch. Sie hilft dir dabei, Substanzkonsum, Körperdaten und Erfahrungen sicher zu dokumentieren — mit dem Ziel, informierte und sichere Entscheidungen zu treffen.
+      </p>
+      <div class="highlight">
+        <p data-de="Deine Daten gehören dir. DrugMeter verkauft keine Nutzerdaten, gibt sie nicht an Dritte weiter und nutzt sie nicht für Werbung oder kommerzielle Zwecke."
+           data-en="Your data belongs to you. DrugMeter does not sell user data, does not share it with third parties, and does not use it for advertising or commercial purposes.">
+          Deine Daten gehören dir. DrugMeter verkauft keine Nutzerdaten, gibt sie nicht an Dritte weiter und nutzt sie nicht für Werbung oder kommerzielle Zwecke.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label" data-de="02 — Gesammelte Daten" data-en="02 — Data Collected">02 — Gesammelte Daten</div>
+      <h2 data-de="Welche Daten werden gespeichert?" data-en="What data is stored?">Welche Daten werden gespeichert?</h2>
+      <p data-de="Folgende Datenkategorien werden beim Nutzen der App auf deinem Supabase-Account gespeichert:"
+         data-en="The following data categories are stored in your Supabase account when using the app:">
+        Folgende Datenkategorien werden beim Nutzen der App auf deinem Supabase-Account gespeichert:
+      </p>
+      <div class="data-grid">
+        <div class="data-card">
+          <div class="data-card-icon">💊</div>
+          <div class="data-card-title" data-de="Trip Reports" data-en="Trip Reports">Trip Reports</div>
+          <p class="data-card-desc" data-de="Substanz, Dosierung, Einnahmeweg, Stimmung, Visuals, Notizen, Zeitmarker" data-en="Substance, dosage, route of administration, mood, visuals, notes, timeline markers">Substanz, Dosierung, Einnahmeweg, Stimmung, Visuals, Notizen, Zeitmarker</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-icon">❤️</div>
+          <div class="data-card-title" data-de="Gesundheitsdaten" data-en="Health Data">Gesundheitsdaten</div>
+          <p class="data-card-desc" data-de="Herzrate, SpO2, HRV, Temperatur, Atemfrequenz, Stresslevel, Blutzucker, Blutdruck (nur wenn Smartwatch verbunden)" data-en="Heart rate, SpO2, HRV, temperature, respiratory rate, stress level, blood glucose, blood pressure (only when smartwatch connected)">Herzrate, SpO2, HRV, Temperatur, Atemfrequenz, Stresslevel, Blutzucker, Blutdruck (nur wenn Smartwatch verbunden)</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-icon">⭐</div>
+          <div class="data-card-title" data-de="Favoriten" data-en="Favorites">Favoriten</div>
+          <p class="data-card-desc" data-de="Deine gespeicherten Lieblingssubstanzen" data-en="Your saved favourite substances">Deine gespeicherten Lieblingssubstanzen</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-icon">🎓</div>
+          <div class="data-card-title" data-de="Academy-Fortschritt" data-en="Academy Progress">Academy-Fortschritt</div>
+          <p class="data-card-desc" data-de="Abgeschlossene Module, XP, Level" data-en="Completed modules, XP, level">Abgeschlossene Module, XP, Level</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-icon">💬</div>
+          <div class="data-card-title" data-de="Chat-Verlauf" data-en="Chat History">Chat-Verlauf</div>
+          <p class="data-card-desc" data-de="Deine Konversationen mit dem SaferBot" data-en="Your conversations with the SaferBot">Deine Konversationen mit dem SaferBot</p>
+        </div>
+        <div class="data-card">
+          <div class="data-card-icon">📊</div>
+          <div class="data-card-title" data-de="Biometric Logs" data-en="Biometric Logs">Biometric Logs</div>
+          <p class="data-card-desc" data-de="Zeitreihe der Körperdaten während eines Live-Trips (alle 15 Sekunden)" data-en="Time-series of biometric data during a live trip (every 15 seconds)">Zeitreihe der Körperdaten während eines Live-Trips (alle 15 Sekunden)</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label" data-de="03 — Datenzugriff" data-en="03 — Data Access">03 — Datenzugriff</div>
+      <h2 data-de="Wer kann auf deine Daten zugreifen?" data-en="Who can access your data?">Wer kann auf deine Daten zugreifen?</h2>
+      <ul>
+        <li data-de="Nur du — Daten sind an deine Nutzer-ID gebunden" data-en="Only you — data is bound to your user ID">Nur du — Daten sind an deine Nutzer-ID gebunden</li>
+        <li data-de="Supabase als Datenbankinfrastruktur (DSGVO-konform, Server in der EU verfügbar)" data-en="Supabase as database infrastructure (GDPR compliant, EU servers available)">Supabase als Datenbankinfrastruktur (DSGVO-konform, Server in der EU verfügbar)</li>
+        <li data-de="Keine Weitergabe an Dritte, Werbetreibende oder Behörden" data-en="No sharing with third parties, advertisers, or authorities">Keine Weitergabe an Dritte, Werbetreibende oder Behörden</li>
+        <li data-de="Keine anonymisierten Auswertungen oder Aggregationen deiner Daten" data-en="No anonymised analysis or aggregation of your data">Keine anonymisierten Auswertungen oder Aggregationen deiner Daten</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-label" data-de="04 — Gerätezugriff" data-en="04 — Device Access">04 — Gerätezugriff</div>
+      <h2 data-de="Welche Berechtigungen nutzt die App?" data-en="What permissions does the app use?">Welche Berechtigungen nutzt die App?</h2>
+      <ul>
+        <li data-de="Health Connect / Apple HealthKit — zum Lesen von Körperdaten deiner Smartwatch (optional, nur bei aktivem Sync)" data-en="Health Connect / Apple HealthKit — to read biometric data from your smartwatch (optional, only when sync is active)">Health Connect / Apple HealthKit — zum Lesen von Körperdaten deiner Smartwatch (optional, nur bei aktivem Sync)</li>
+        <li data-de="Bluetooth — für die direkte Verbindung mit BLE-Herzfrequenzsensoren (optional)" data-en="Bluetooth — for direct connection to BLE heart rate sensors (optional)">Bluetooth — für die direkte Verbindung mit BLE-Herzfrequenzsensoren (optional)</li>
+        <li data-de="Internet — für die Synchronisierung mit deiner Supabase-Datenbank" data-en="Internet — for syncing with your Supabase database">Internet — für die Synchronisierung mit deiner Supabase-Datenbank</li>
+        <li data-de="Standort (nur Android 12 und älter) — technisch notwendig für Bluetooth-Geräteerkennung, keine Standortdaten werden gespeichert" data-en="Location (Android 12 and below only) — technically required for Bluetooth device discovery, no location data is stored">Standort (nur Android 12 und älter) — technisch notwendig für Bluetooth-Geräteerkennung, keine Standortdaten werden gespeichert</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-label" data-de="05 — Deine Rechte" data-en="05 — Your Rights">05 — Deine Rechte</div>
+      <h2 data-de="Datenlöschung & Kontrolle" data-en="Data Deletion & Control">Datenlöschung & Kontrolle</h2>
+      <p data-de="Da du deine eigene Supabase-Instanz betreibst, hast du jederzeit vollständige Kontrolle über deine Daten. Du kannst sie direkt im Supabase Dashboard einsehen, exportieren oder löschen."
+         data-en="Since you operate your own Supabase instance, you have complete control over your data at all times. You can view, export, or delete it directly in the Supabase Dashboard.">
+        Da du deine eigene Supabase-Instanz betreibst, hast du jederzeit vollständige Kontrolle über deine Daten. Du kannst sie direkt im Supabase Dashboard einsehen, exportieren oder löschen.
+      </p>
+      <div class="highlight">
+        <p data-de="Die App speichert keine Daten auf externen Servern außer deiner eigenen Supabase-Instanz. Es gibt keinen zentralen DrugMeter-Server."
+           data-en="The app stores no data on external servers other than your own Supabase instance. There is no central DrugMeter server.">
+          Die App speichert keine Daten auf externen Servern außer deiner eigenen Supabase-Instanz. Es gibt keinen zentralen DrugMeter-Server.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p class="footer-mono" data-de="DrugMeter — Harm Reduction App · Datenschutzerklärung v1.0 · Mai 2026" data-en="DrugMeter — Harm Reduction App · Privacy Policy v1.0 · May 2026">
+        DrugMeter — Harm Reduction App · Datenschutzerklärung v1.0 · Mai 2026
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
+      });
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
